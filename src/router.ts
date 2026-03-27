@@ -16,6 +16,7 @@ const routes = [
   { path: '/notes', component: Notes },
   { path: '/notes/edit/:id', component: NoteEdit },
   { path: '/categories', component: Categories },
+  { path: '/profileDetail', component: () => import('./pages/profileDetail.vue') },
   { path: '/search', component: Search },
   { path: '/favorites', component: Favorites },
   { path: '/', redirect: '/dashboard' }

@@ -55,7 +55,7 @@
 // Add login logic here
 import router from '@/router';
 import { ref } from 'vue';
-
+const count = 0;
 const savedEmail = 'dara@gmail.com';
 const savedPassword = '123';
 
@@ -63,6 +63,7 @@ const email = ref('');
 const password = ref('');
 
 const onSubmit = () => {
+  // count.value++;
   if (email.value === savedEmail && password.value === savedPassword) {
     router.push('/categories');
   } else {

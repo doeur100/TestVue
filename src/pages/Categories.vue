@@ -9,7 +9,7 @@
       style=" max-height: 70vh;overflow-y: auto;">
       <div class="d-flex gap-5 mt-4 flex-wrap justify-content-center border rounded p-4 bg-light">
         <template v-for="(cat, idx) in paginatedCategories" :key="idx">
-          <div class="card custom-card">
+          <div class="card custom-card" @click="showDetailProfile(cat)">
             <img :src="cat.image || 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png'"
               class="card-img-top custom-image" alt="profile" />
             <div class="card-body text-center">
@@ -92,6 +92,7 @@
 
 import { ref, computed } from 'vue';
 import CategoryDialog from '../components/CategoryDialog.vue';
+import router from '@/router';
 
 interface Category {
   image: string;
@@ -258,6 +259,19 @@ const confirmDelete = () => {
 const cancelDelete = () => {
   showDeleteDialog.value = false;
   deleteIndex.value = null;
+};
+
+const showDetailProfile = (cat: Category) => {
+  router.push({
+    path: '/profileDetail',
+    query: {
+      image: cat.image,
+      username: cat.username,
+      gender: cat.gender,
+      dob: cat.dob,
+      pob: cat.pob
+    }
+  });
 };
 </script>
 
